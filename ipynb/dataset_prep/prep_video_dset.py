@@ -81,13 +81,16 @@ def job_aia_wow_and_reproject(map_raw, map_wcs, target_wcs):
     aia_map_date = map_raw.meta["date-obs"]
     aia_map = aia_map[250:400,280:430]
     
+    with propagate_with_solar_surface():
+        aia_map_nowow = aia_map.reproject_to(target_wcs,algorithm="adaptive")
+
     aia_map = NDCube(wow(aia_map.data, bilateral=1, denoise_coefficients=[5,5],)[0],
                                aia_map.wcs)
     
     with propagate_with_solar_surface():
         aia_map = aia_map.reproject_to(target_wcs,algorithm="adaptive")
     
-    return (aia_map.data, aia_map_date)
+    return (aia_map.data, aia_map_nowow.data, aia_map_date)
 
 def job_reproj_vbir_to_vbib(vbir_data, vbir_wcs, target_wcs, shift):
     if shift is not None:
@@ -113,8 +116,8 @@ if __name__ == "__main__":
                 "Halpha":False,
                 "TiO":False,
                 "HRIEUV":False,
-                "IRISSJI":True,
-                "AIA":False,
+                "IRISSJI":False,
+                "AIA":True,
                 "VBI_DATE_OBS":False,
                 }
 
@@ -421,8 +424,9 @@ if __name__ == "__main__":
     # AIA 171 plot-ready dataset
     if todo_list["AIA"]:
 
-        aia_171_cube = sunpy.map.Map(sorted(glob("/cluster/home/zhuyin/Solar/DKIST_SolO_Fibril/data/pid_1_123_aux/AIA/171/*.fits"))[:],sequence=False,
-                                    memmap=True)
+        aia_171_cube = sunpy.map.Map(sorted(glob("/cluster/home/zhuyin/Solar/DKIST_SolO_Fibril/data/pid_1_123_aux/AIA/171/*.fits"))[:],
+            sequence=False,
+            memmap=False)
         
         n_aia_171 = len(aia_171_cube)
         
@@ -433,14 +437,19 @@ if __name__ == "__main__":
         aia_171_pr_dset = np.array([r[0] for r in results_aia_171])
         with h5py.File("/cluster/home/zhuyin/Solar/DKIST_SolO_Fibril/data/pid_1_123_aux/plot_ready/AIA_171_pr.hdf5","w") as hf:
             hf.create_dataset('aia_171_img', data=aia_171_pr_dset)
+        
+        aia_171_nowow_pr_dset = np.array([r[1] for r in results_aia_171])
+        with h5py.File("/cluster/home/zhuyin/Solar/DKIST_SolO_Fibril/data/pid_1_123_aux/plot_ready/AIA_171_nowow_pr.hdf5","w") as hf:
+            hf.create_dataset('aia_171_nowow_img', data=aia_171_nowow_pr_dset)
 
-        aia_171_date_obs = [r[1] for r in results_aia_171]
+        aia_171_date_obs = [r[2] for r in results_aia_171]
         aia_171_date_obs_table = Table()
         aia_171_date_obs_table["date_obs"] = aia_171_date_obs
         aia_171_date_obs_table.write("/cluster/home/zhuyin/Solar/DKIST_SolO_Fibril/data/pid_1_123_aux/plot_ready/AIA_171_date_obs.txt",
                                     format="ascii", overwrite=True)
 
         del aia_171_pr_dset
+        del aia_171_nowow_pr_dset
 
         print("AIA_171 done")
     

@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Notebook</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>vbi_hri_fieldline_movie</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7795,7 +7795,7 @@ a.anchor-link {
 </style>
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<main><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<main><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7843,12 +7843,32 @@ a.anchor-link {
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>WARNING: AstropyDeprecationWarning: The TestRunner class is deprecated and may be removed in a future version.
+        Use pytest instead. [astropy.tests.runner]
+WARNING: AstropyDeprecationWarning: The TestRunnerBase class is deprecated and may be removed in a future version.
+        Use pytest instead. [astropy.utils.decorators]
+WARNING: AstropyDeprecationWarning: The TestRunner class is deprecated and may be removed in a future version.
+        Use pytest instead. [astropy.tests.runner]
+WARNING: AstropyDeprecationWarning: The TestRunnerBase class is deprecated and may be removed in a future version.
+        Use pytest instead. [astropy.utils.decorators]
+</pre>
+</div>
+</div>
+</div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">ms_style_dict</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'text.usetex'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">'font.family'</span><span class="p">:</span> <span class="s1">'serif'</span><span class="p">,</span>
@@ -8050,7 +8070,7 @@ Set OBSGEO-H to     3063.997 from OBSGEO-[XYZ]'. [astropy.wcs.wcs]
 <div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">data3d</span> <span class="o">=</span> <span class="n">mhsxtrapy</span><span class="o">.</span><span class="n">ExtrapolationResult</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"../../data/pid_1_123_aux/MHSXtra_results_new/alpha_0.0120/field3d.h5"</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">data3d</span> <span class="o">=</span> <span class="n">mhsxtrapy</span><span class="o">.</span><span class="n">ExtrapolationResult</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"../../data/pid_1_123_aux/MHSXtra_results_new/alpha_0.0140/field3d.h5"</span><span class="p">)</span>
 
 <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">nz</span><span class="p">,</span> <span class="n">nf</span> <span class="o">=</span> <span class="mi">960</span><span class="p">,</span> <span class="mi">536</span><span class="p">,</span> <span class="mi">536</span><span class="p">,</span> <span class="mi">536</span>
 <span class="c1"># xmin, xmax, ymin, ymax, zmin, zmax = 0.0, 1.0, 0.0, 1.0, 0.0, 1.0</span>
@@ -8378,7 +8398,7 @@ Set OBSGEO-H to     3063.997 from OBSGEO-[XYZ]'. [astropy.wcs.wcs]
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">make_movie</span><span class="p">(</span><span class="n">save_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">):</span>
@@ -8663,7 +8683,7 @@ Set OBSGEO-H to     3063.997 from OBSGEO-[XYZ]'. [astropy.wcs.wcs]
 
             <span class="k">return</span> <span class="kc">None</span>
         
-        <span class="n">anim</span> <span class="o">=</span> <span class="n">animation</span><span class="o">.</span><span class="n">FuncAnimation</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">update_fig</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="n">tqdm</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">hrieuv_date_ear</span><span class="p">))),</span> <span class="c1"># tqdm(range(0,50)), #</span>
+        <span class="n">anim</span> <span class="o">=</span> <span class="n">animation</span><span class="o">.</span><span class="n">FuncAnimation</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">update_fig</span><span class="p">,</span> <span class="n">tqdm</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">hrieuv_date_ear</span><span class="p">))),</span> <span class="c1">#tqdm(range(len(hrieuv_date_ear))),</span>
                                             <span class="n">blit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         
         <span class="k">if</span> <span class="n">save_dir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -8703,8 +8723,164 @@ Set OBSGEO-H to     3063.997 from OBSGEO-[XYZ]'. [astropy.wcs.wcs]
 </div>
 </div>
 </div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
 </div>
 </main>
+
+<style>
+/* nbconvert's lab template cuts long code lines off at the edge of the cell:
+   let them scroll sideways instead. */
+.jp-InputArea-editor pre { overflow-x: auto; }
+</style>
+
+<style>
+/* ---------- copy-code button ---------- */
+.nb-copy-host { position: relative; }
+.nb-copy-btn {
+  position: absolute;
+  top: 3px; right: 3px;
+  top: min(3px, calc(50% - 11px));  /* centre on blocks shorter than the button */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px; height: 22px;
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+  color: var(--jp-ui-font-color2, #666);
+  background: var(--jp-layout-color1, #fff);
+  border: 1px solid var(--jp-border-color1, #bdbdbd);
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, border-color 0.15s;
+}
+/* Hidden until the code is hovered, the button has keyboard focus, or it is
+   showing the result of a copy.  (:focus-visible is a separate rule so that
+   a browser without it does not discard the hover rule as well.) */
+.nb-copy-host:hover > .nb-copy-btn,
+.nb-copy-btn[data-state="done"],
+.nb-copy-btn[data-state="fail"] { opacity: 1; }
+.nb-copy-btn:focus-visible { opacity: 1; }
+.nb-copy-btn:hover {
+  color: var(--jp-ui-font-color0, #000);
+  border-color: var(--jp-ui-font-color2, #666);
+}
+.nb-copy-btn[data-state="done"] { color: #2ea043; border-color: #2ea043; }
+.nb-copy-btn[data-state="fail"] { color: #cf222e; border-color: #cf222e; }
+/* Touch screens cannot hover: keep the button visible. */
+@media (hover: none) { .nb-copy-btn { opacity: 1; } }
+@media print { .nb-copy-btn { display: none; } }
+</style>
+
+<script>
+(function () {
+  // Code-cell inputs (lab/reveal and classic templates) and code blocks in
+  // markdown cells.  Cell outputs are deliberately left alone, and so are
+  // Mermaid sources, which nbconvert replaces with the rendered diagram.
+  var SELECTOR = [
+    ".jp-CodeCell .jp-InputArea-editor pre",
+    ".code_cell .input_area pre",
+    ".jp-RenderedMarkdown pre:not(.mermaid)",
+    ".text_cell_render pre:not(.mermaid)"
+  ].join(",");
+
+  function icon(shapes) {
+    return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" ' +
+           'stroke="currentColor" stroke-width="2" stroke-linecap="round" ' +
+           'stroke-linejoin="round" aria-hidden="true">' + shapes + '</svg>';
+  }
+  var STATES = {
+    copy: {label: "Copy code", icon: icon(
+      '<rect x="9" y="9" width="12" height="12" rx="2"/>' +
+      '<path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>')},
+    done: {label: "Copied!", icon: icon('<path d="M5 13l4 4L19 7"/>')},
+    fail: {label: "Copy failed", icon: icon('<path d="M6 6l12 12M18 6L6 18"/>')}
+  };
+
+  function setState(btn, state) {
+    btn.innerHTML = STATES[state].icon;
+    btn.title = STATES[state].label;
+    btn.setAttribute("aria-label", STATES[state].label);
+    btn.setAttribute("data-state", state);
+  }
+
+  // Fallback for pages where the async Clipboard API is unavailable (it
+  // needs a secure context: https, localhost or, in most browsers, file://).
+  function legacyCopy(text) {
+    var active = document.activeElement;
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
+    document.body.appendChild(ta);
+    ta.focus({preventScroll: true});
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (active && active.focus) active.focus({preventScroll: true});
+    return ok ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return legacyCopy(text);
+  }
+
+  function addButton(pre) {
+    // Pygments ends every block with one newline that is not in the source.
+    var text = pre.textContent.replace(/\n$/, "");
+    if (!text.trim()) return;  // empty cell: nothing to copy
+
+    // Highlighted code sits in <div class="highlight"><pre>: anchor the
+    // button to that div.  A bare <pre> (un-highlighted markdown block) is
+    // its own anchor, so no wrapper element has to be inserted.
+    var parent = pre.parentNode;
+    var host = parent.classList.contains("highlight") ? parent : pre;
+    host.classList.add("nb-copy-host");
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nb-copy-btn";
+    setState(btn, "copy");
+
+    var timer = null;
+    btn.addEventListener("click", function () {
+      function show(state) {
+        setState(btn, state);
+        clearTimeout(timer);
+        timer = setTimeout(function () { setState(btn, "copy"); }, 1500);
+      }
+      copyText(text).then(
+        function () { show("done"); },
+        function () { show("fail"); }
+      );
+    });
+    host.appendChild(btn);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(SELECTOR).forEach(addButton);
+  });
+})();
+</script>
 
 <style>
 /* ---------- sidebar ---------- */
@@ -8770,24 +8946,44 @@ body {
   margin-left: 290px;
 }
 
-/* ---------- toggle button (for narrow screens) ---------- */
+/* ---------- toggle: a "Contents" bar, on narrow screens only ---------- */
 #sidebar-toggle {
   display: none;
   position: fixed;
-  top: 8px; left: 8px;
+  top: 0; left: 0;
   z-index: 1100;
+  width: 100%; height: 40px;
   background: #4a90d9;
   color: #fff;
   border: none;
-  border-radius: 4px;
-  padding: 6px 10px;
+  padding: 0 14px;
+  text-align: left;
   cursor: pointer;
   font-size: 16px;
 }
-@media (max-width: 860px) {
-  #nb-sidebar { transform: translateX(-100%); }
-  #nb-sidebar.open { transform: translateX(0); }
+#sidebar-toggle::after { content: " Contents"; font-size: 14px; }
+@media screen and (max-width: 860px) {
+  /* The toggle is a bar across the top and the page starts below it, so
+     the bar never sits on top of the notebook. */
   #sidebar-toggle { display: block; }
+  #nb-sidebar {
+    top: 40px;
+    height: calc(100vh - 40px);
+    transform: translateX(-100%);
+  }
+  #nb-sidebar.open { transform: translateX(0); }
+  #notebook-container, .jp-Notebook, body > div.container {
+    margin-left: 0 !important;
+    max-width: 100% !important;
+  }
+  body { margin-left: 0; padding-top: 50px !important; }
+  /* keep a heading clear of the bar when jumping to it */
+  h1, h2, h3, h4, h5, h6 { scroll-margin-top: 48px; }
+}
+
+/* ---------- printing: the notebook only ---------- */
+@media print {
+  #nb-sidebar, #sidebar-toggle { display: none; }
   #notebook-container, .jp-Notebook, body > div.container {
     margin-left: 0 !important;
     max-width: 100% !important;
@@ -8817,12 +9013,28 @@ document.addEventListener("DOMContentLoaded", function () {
     if (el) targets.push({id: id, el: el, link: a});
   });
 
+  // A clicked entry stays highlighted while its heading is at the top, even
+  // when the next heading is close enough below it to count as current.
+  var clicked = null;
+  targets.forEach(function (t) {
+    t.link.addEventListener("click", function () {
+      clicked = t;
+      sidebar.classList.remove("open");  // narrow screens: back to the page
+      setTimeout(setActive, 0);  // the jump may not scroll the page at all
+    });
+  });
+
   function setActive() {
     var current = null;
     for (var i = 0; i < targets.length; i++) {
       if (targets[i].el.getBoundingClientRect().top <= 120) {
         current = targets[i];
       }
+    }
+    if (clicked) {
+      var top = clicked.el.getBoundingClientRect().top;
+      if (top >= -1 && top <= 120) current = clicked;
+      else clicked = null;  // scrolled away from it
     }
     links.forEach(function (a) { a.classList.remove("active"); });
     if (current) current.link.classList.add("active");
