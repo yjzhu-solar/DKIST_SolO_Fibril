@@ -1,22 +1,27 @@
 #!/usr/bin/env python3
 """
-Batch-convert notebooks to HTML with ipy2html.convert (default style).
+Convert notebooks to HTML for the DKIST_SolO_Fibril GitHub Pages site:
+ipy2html.convert (default style), then fix_links on the new pages.
 
-Usage:
-    python batch_ipy2html.py notes/ other/a.ipynb more/b.ipynb
-    python batch_ipy2html.py notes/ -r             # also search subfolders
-    python batch_ipy2html.py notes/ x.ipynb -o html/   # all output in html/
+Usage (from ipynb/ms_plot/):
+    python batch_ipy2html.py .                                   # this folder
+    python batch_ipy2html.py . ../trace_fibril/bg_removal_test.ipynb
+    python batch_ipy2html.py ../extrapolation -r                 # + subfolders
 
-Each argument can be a directory (its .ipynb files are converted) or a
-notebook. By default each HTML file is written next to its notebook.
-Keep this file in the same folder as ipy2html.py.
+Each argument can be a folder (its .ipynb files) or a notebook.
 """
 
 import argparse
 import sys
 from pathlib import Path
 
+from fix_links import process_file
 from ipy2html import convert
+
+# This script sits in <repo>/ipynb/ms_plot/; the site pages in <repo>/ipynb_html/
+HTML_DIR = Path(__file__).resolve().parents[2] / "ipynb_html"
+SITE_URL = "https://yjzhu-solar.github.io/DKIST_SolO_Fibril"
+SITE_PREFIX = "ipynb_html"
 
 
 def find_notebooks(paths, recursive=False):
@@ -30,28 +35,48 @@ def find_notebooks(paths, recursive=False):
             found.append(p)
         else:
             print(f"Skipping (not a notebook or folder): {p}", file=sys.stderr)
-    return list(dict.fromkeys(found))  # drop duplicates, keep order
+    return list(dict.fromkeys(p.resolve() for p in found))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     parser.add_argument("paths", nargs="+", help="Folders and/or .ipynb files")
-    parser.add_argument("-o", "--output-dir",
-                        help="Put all HTML here (default: next to each notebook)")
     parser.add_argument("-r", "--recursive", action="store_true",
                         help="Also convert notebooks in subfolders")
+    parser.add_argument("-o", "--output-dir", default=HTML_DIR, type=Path,
+                        help=f"Where to write the HTML (default: {HTML_DIR})")
     args = parser.parse_args()
 
+    if not args.output_dir.is_dir():
+        sys.exit(f"Output folder not found: {args.output_dir}")
+
     notebooks = find_notebooks(args.paths, args.recursive)
+
+    # All pages go into one folder, so two notebooks with the same name
+    # would overwrite each other's page.
+    by_name = {}
+    for nb in notebooks:
+        by_name.setdefault(nb.stem, []).append(nb)
+    clashes = {k: v for k, v in by_name.items() if len(v) > 1}
+    if clashes:
+        for name, nbs in clashes.items():
+            print(f"Same name, would overwrite {name}.html:", file=sys.stderr)
+            for nb in nbs:
+                print(f"    {nb}", file=sys.stderr)
+        sys.exit("Pass only one of each and run again.")
+
     failed = []
     for nb in notebooks:
         try:
-            convert(str(nb), args.output_dir or str(nb.parent))
+            convert(str(nb), str(args.output_dir))
+            process_file(args.output_dir / f"{nb.stem}.html",
+                         SITE_URL, SITE_PREFIX)
         except Exception as err:
             print(f"FAILED {nb}: {err}", file=sys.stderr)
             failed.append(nb)
 
-    print(f"\n{len(notebooks) - len(failed)}/{len(notebooks)} converted.")
+    print(f"\n{len(notebooks) - len(failed)}/{len(notebooks)} converted "
+          f"into {args.output_dir}")
     if failed:
         sys.exit(1)
 
